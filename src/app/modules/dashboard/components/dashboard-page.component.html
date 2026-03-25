@@ -1,0 +1,33 @@
+<div class="page">
+  <mat-card class="header-card">
+    <div class="header-row">
+      <div>
+        <h2 class="title">InsightFlow Dashboard</h2>
+        <p class="subtitle">
+          Compare API-heavy flows and LLM-style request optimization techniques.
+        </p>
+      </div>
+
+      <div class="toggle">
+        <mat-button-toggle-group
+          [value]="mode"
+          (valueChange)="onModeChange($event)"
+          aria-label="Bad Mode vs Optimized Mode"
+        >
+          <mat-button-toggle value="bad">Bad Mode</mat-button-toggle>
+          <mat-button-toggle value="optimized">Optimized Mode</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+    </div>
+  </mat-card>
+
+  <div class="content">
+    <app-optimized-dashboard-analytics
+      *ngIf="mode === 'optimized'"
+    ></app-optimized-dashboard-analytics>
+    <app-bad-dashboard-analytics *ngIf="mode === 'bad'"></app-bad-dashboard-analytics>
+  </div>
+
+  <app-dashboard-performance-metrics></app-dashboard-performance-metrics>
+</div>
+

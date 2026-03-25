@@ -1,0 +1,105 @@
+.metrics-card {
+  padding: 16px;
+}
+
+.header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.impact {
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  color: #111827;
+}
+
+.impact.good {
+  background: rgba(124, 58, 237, 0.12);
+  color: #5b21b6;
+}
+
+.impact.bad {
+  background: rgba(109, 40, 217, 0.14);
+  color: #4c1d95;
+}
+
+.impact.neutral {
+  background: rgba(124, 58, 237, 0.08);
+  color: #4c1d95;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mode {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.bad-mode {
+  border-left: 5px solid rgba(109, 40, 217, 0.55);
+}
+
+.optimized-mode {
+  border-left: 5px solid rgba(167, 139, 250, 0.7);
+}
+
+.mode-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.metric-row.small {
+  opacity: 0.85;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+.compare {
+  margin-top: 12px;
+}
+
+.compare-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.impact-2 {
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.hint {
+  margin: 12px 0 0 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+

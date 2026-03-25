@@ -1,0 +1,57 @@
+<mat-card class="metrics-card">
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="header-row">
+      <h3 class="title">Performance Metrics (Before vs After)</h3>
+      <div class="impact" [ngClass]="vm.loadImpactTone">
+        {{ vm.loadImpactText }}
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="mode bad-mode">
+        <div class="mode-title">Bad Mode</div>
+        <div class="metric-row">
+          <span>API calls</span>
+          <strong>{{ vm.badApiCalls }}</strong>
+        </div>
+        <div class="metric-row">
+          <span>Total load time</span>
+          <strong>{{ vm.badTotalLoadText }}</strong>
+        </div>
+        <div class="metric-row small">
+          <span>Last run</span>
+          <span class="muted">{{ vm.lastBadRunText }}</span>
+        </div>
+      </div>
+
+      <div class="mode optimized-mode">
+        <div class="mode-title">Optimized Mode</div>
+        <div class="metric-row">
+          <span>API calls</span>
+          <strong>{{ vm.optimizedApiCalls }}</strong>
+        </div>
+        <div class="metric-row">
+          <span>Total load time</span>
+          <strong>{{ vm.optimizedTotalLoadText }}</strong>
+        </div>
+        <div class="metric-row small">
+          <span>Last run</span>
+          <span class="muted">{{ vm.lastOptimizedRunText }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="compare-row">
+        <span>API call impact</span>
+        <span class="impact-2">{{ vm.apiCallsImpactText }}</span>
+      </div>
+    </div>
+  </ng-container>
+
+  <p class="hint">
+    API calls and timings come from an HTTP interceptor. Look at the browser
+    console for per-request timings.
+  </p>
+</mat-card>
+

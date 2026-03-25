@@ -1,0 +1,191 @@
+@import "@angular/material/prebuilt-themes/purple-green.css";
+
+:root {
+  --if-primary: #6d28d9; // purple
+  --if-accent: #a78bfa; // soft lavender
+  --if-danger: #7c3aed; // keep in purple family for “bad” tone
+  --if-text: #0f172a; // dark text on white for readability
+  --if-muted: rgba(15, 23, 42, 0.72);
+  --if-border: rgba(15, 23, 42, 0.1);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: radial-gradient(
+      1200px 600px at 18% -10%,
+      rgba(109, 40, 217, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 92% 0%,
+      rgba(167, 139, 250, 0.16),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #f7f3ff 100%);
+  color: var(--if-text);
+}
+
+.page-container {
+  padding: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+// Make Material cards feel “dashboard-like”.
+.mat-mdc-card {
+  // Override Material’s default “surface-container-low” (can look dark)
+  // and force a consistent white elevated container.
+  --mat-card-elevated-container-color: #ffffff;
+  --mat-card-container-color: #ffffff;
+  background-color: #ffffff !important;
+  border-radius: 14px;
+  border: 1px solid var(--if-border);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  transform-origin: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  animation: ifCardIn 420ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.mat-mdc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
+.mat-mdc-table {
+  // Material tables use these tokens for their default surface color.
+  // Override them to avoid the dark "surface" background showing everywhere.
+  --mat-table-background-color: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+// Ensure header/rows don’t reintroduce the surface tint.
+.mat-mdc-table .mat-mdc-header-row,
+.mat-mdc-table .mat-mdc-row {
+  background-color: transparent !important;
+}
+
+// Ensure table text has strong contrast across all pages.
+th.mat-mdc-header-cell,
+td.mat-mdc-cell {
+  color: var(--if-text);
+}
+
+th.mat-mdc-header-cell {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+// Improve readability for Material buttons/inputs within cards.
+.mat-mdc-card,
+.mat-mdc-card * {
+  box-sizing: border-box;
+}
+
+.mat-mdc-card-content,
+.mat-mdc-card > div {
+  color: var(--if-text);
+}
+
+// Tabs + inputs visibility (contrast across themes).
+.mat-mdc-tab .mdc-tab__text-label,
+.mat-mdc-tab .mat-mdc-tab-labels,
+.mat-mdc-tab .mat-mdc-tab-label {
+  color: var(--if-text) !important;
+  opacity: 0.78;
+}
+.mat-mdc-tab:hover .mdc-tab__text-label,
+.mat-mdc-tab:hover .mat-mdc-tab-labels,
+.mat-mdc-tab:hover .mat-mdc-tab-label {
+  opacity: 1;
+}
+
+.mat-mdc-tab.mat-mdc-tab-active .mdc-tab__text-label,
+.mat-mdc-tab.mat-mdc-tab-active .mat-mdc-tab-labels,
+.mdc-tab--active .mdc-tab__text-label,
+.mdc-tab--active .mat-mdc-tab-labels {
+  color: var(--if-primary) !important;
+  opacity: 1;
+}
+
+.mat-mdc-form-field label,
+.mat-mdc-form-field .mat-mdc-input-element,
+.mat-mdc-form-field .mat-mdc-select-value {
+  color: var(--if-text) !important;
+}
+
+@keyframes ifCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ifFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mat-mdc-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .mat-mdc-list-item,
+  .mat-mdc-table .mat-mdc-row,
+  .title-list > div {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+// Some Material components (or card variants) can still resolve the “surface-container-low”
+// background token from the theme. Force white surfaces where we expect elevated UI.
+.mat-mdc-card,
+.mat-mdc-elevated-card,
+.mat-mdc-dialog-container,
+.mat-mdc-paper {
+  --mat-card-elevated-container-color: #ffffff !important;
+  --mat-card-container-color: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+// Subtle entry/hover animations for a polished feel.
+.mat-mdc-list-item {
+  animation: ifFadeUp 420ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.mat-mdc-list-item:hover {
+  background-color: rgba(109, 40, 217, 0.08);
+  transform: translateY(-1px);
+}
+
+.mat-mdc-table .mat-mdc-row {
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.mat-mdc-table .mat-mdc-row:hover {
+  background-color: rgba(109, 40, 217, 0.06);
+}
+
+.title-list > div {
+  animation: ifFadeUp 420ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
